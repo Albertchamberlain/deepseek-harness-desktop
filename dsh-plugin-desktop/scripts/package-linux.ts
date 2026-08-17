@@ -92,6 +92,11 @@ export function packageLinuxArtifacts(
     options.env,
   )
 
+  // deb requires a maintainer identity; the upstream package.json carries no
+  // author email. Release automation may override via LINUX_MAINTAINER.
+  const maintainer =
+    options.env.LINUX_MAINTAINER ?? 'DSH Desktop Community <noreply@github.com>'
+
   options.log('Building unsigned x64 AppImage and deb via electron-builder.')
   options.run(
     options.nodeExecutable,
@@ -104,6 +109,7 @@ export function packageLinuxArtifacts(
       '--publish',
       'never',
       '--config.npmRebuild=false',
+      `--config.linux.maintainer=${maintainer}`,
     ],
     options.desktopRoot,
     options.env,
