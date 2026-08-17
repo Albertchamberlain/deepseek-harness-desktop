@@ -75,7 +75,7 @@ export function packageLinuxArtifacts(
   if (options.arch !== 'x64') {
     throw new Error(`Linux artifacts require x64 Node; received ${options.arch}`)
   }
-  const versionMatch = /^(\d+)\.(\d+)\./u.exec(options.nodeVersion)
+  const versionMatch = /^v?(\d+)\.(\d+)\./u.exec(options.nodeVersion)
   const major = Number(versionMatch?.[1])
   const minor = Number(versionMatch?.[2])
   if (!((major === 22 && minor >= 19) || major === 24)) {
